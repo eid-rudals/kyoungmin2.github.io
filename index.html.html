@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EID 감정유형 테스트 (MVP)</title>
+<meta name="description" content="감정은 성격보다 빨라요. 3분 안에 오늘의 ‘나’를 읽어보세요. EID — Emotional Identity Design">
+<style>
+  :root { --bg:#F7F2EC; --text:#1F2937; --card:#FFFFFF; --brand:#111827; --muted:#6B7280; }
+  body{font-family:Pretendard, 'Noto Sans KR', sans-serif; background:var(--bg); color:var(--text); margin:0; padding:0;}
+  .container{max-width:800px; margin:auto; padding:24px;}
+  .card{background:#fff; border-radius:16px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); margin-bottom:20px;}
+  button{padding:10px 18px; border:none; border-radius:10px; cursor:pointer;}
+  .btn-primary{background:var(--brand); color:white;}
+  .progress{height:8px; background:#ddd; border-radius:8px; overflow:hidden; margin:10px 0;}
+  .bar{height:100%; width:0%; background:var(--brand); transition:width .3s;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🧠 EID 감정유형 테스트</h1>
+<p>감정은 성격보다 빨라요. 오늘의 ‘나’를 읽어보세요.</p>
+
+<div id="view-landing" class="card">
+<p>16문항 · 3분 소요</p>
+<button class="btn-primary" onclick="startTest()">테스트 시작하기</button>
+</div>
+
+<div id="view-test" class="card" style="display:none;">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="quiz"></div>
+<button class="btn-primary" onclick="showResult()">결과 보기</button>
+</div>
+
+<div id="view-result" class="card" style="display:none;">
+<h2 id="res-name"></h2>
+<p id="res-desc"></p>
+<div id="res-routine"></div>
+<button onclick="restart()">다시하기</button>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{t:'Intensity',q:'작은 일도 감정이 크게 요동칩니다.'},
+{t:'Expression',q:'감정이 표정이나 말에 바로 드러납니다.'},
+{t:'Recovery',q:'기분이 나빠도 금방 잊는 편입니다.'},
+{t:'Resonance',q:'주변 사람의 분위기에 쉽게 영향을 받습니다.'}
+];
+
+const quizEl=document.getElementById('quiz');
+function startTest(){
+document.getElementById('view-landing').style.display='none';
+document.getElementById('view-test').style.display='block';
+quizEl.innerHTML='';
+questions.forEach((q,i)=>{
+quizEl.innerHTML+=`<p>${i+1}. ${q.q}</p>
+<label><input type="radio" name="q${i}" value="1">전혀 아니다</label>
+<label><input type="radio" name="q${i}" value="2">아니다</label>
+<label><input type="radio" name="q${i}" value="3">보통</label>
+<label><input type="radio" name="q${i}" value="4">그렇다</label>
+<label><input type="radio" name="q${i}" value="5">매우 그렇다</label><hr>`;
+});
+}
+function showResult(){
+const answered=[...document.querySelectorAll('input[type=radio]:checked')].length;
+if(answered<questions.length){alert('모든 문항에 응답해주세요.');return;}
+document.getElementById('view-test').style.display='none';
+document.getElementById('view-result').style.display='block';
+document.getElementById('res-name').innerText='🌊 플로우형';
+document.getElementById('res-desc').innerText='감정이 유동적이며 금방 느끼고 흘려보냅니다.';
+document.getElementById('res-routine').innerHTML='<ul><li>산책 10분</li><li>물 2잔 마시기</li><li>명상 3분</li></ul>';
+}
+function restart(){location.reload();}
+</script>
+</body>
+</html>
